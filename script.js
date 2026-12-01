@@ -35,11 +35,11 @@ const team=[
  ['Medical Doctor','Dr. Noel Curt Odero','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516663/WhatsApp_Image_2026-11-24_at_00.55.58_2_hcmxf3.jpg'],
  ['Assistant Secretary','Solet Amondi Saoke','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516634/WhatsApp_Image_2026-11-24_at_00.55.59_1_a9jrox.jpg'],
  ['Assistant Youth Coordinator','Maryann Otieno','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516676/WhatsApp_Image_2026-11-24_at_00.55.58_1_euaawy.jpg'],
-
- ['Youth Coordinator','Isaac Owuor','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516689/WhatsApp_Image_2026-11-24_at_00.55.58_vpwyxo.jpg']];
  ['Sponsor','Dr. Frida Adhiambo Okeyo Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516548/WhatsApp_Image_2026-11-24_at_02.23.02_2_f9abk0.jpg'],
  ['Sponsor','Dr. Karen Otieno Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516594/WhatsApp_Image_2026-11-24_at_00.56.00_1_jaqfqf.jpg'],
  ['Sponsor','Dr. Caren Adhiambo Otieno Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516621/WhatsApp_Image_2026-11-24_at_00.55.59_2_tdykhq.jpg'],
+ ['Youth Coordinator','Isaac Owuor','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516689/WhatsApp_Image_2026-11-24_at_00.55.58_vpwyxo.jpg']];
+
 
 
 
