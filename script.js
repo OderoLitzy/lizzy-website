@@ -1,8 +1,7 @@
-
 // ===== CONTENT =====
 const U=(src,w=800)=>{
-  // If it's already a full URL (http/https or starts with // or /), use it as-is
-  if(/^(https?:)?\/\//.test(src) || src.startsWith('/')) return src;
+  // Pass through: full URLs, protocol-relative, root-relative, and data URIs
+  if(/^(https?:)?\/\//.test(src) || src.startsWith('/') || src.startsWith('data:')) return src;
   // Otherwise treat it as an Unsplash photo ID
   return `https://images.unsplash.com/photo-${src}?w=${w}&q=80&auto=format&fit=crop`;
 };
@@ -24,20 +23,18 @@ const projects=[
  ['https://th.bing.com/th/id/OIP.xFxhs1dRlIizbM__rWBCxwHaEK?w=300&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3','Teenage Pregnancy Awareness','Health','Community campaigns and safe spaces to prevent teenage pregnancy and early marriage.'],
  ['https://th.bing.com/th/id/OIP.zpD3oM6WKHDWKC_htjGWWgHaGS?w=193&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3','Waste to Wealth Project','Enterprise','Turning waste into products and income for young people and women.']];
 const tests=[
- ['"Am a climate action advocate,Botanist and IP and Technology transfer officer at Rongo University.Chake helps me champion climate-smart agriculture,gender equality,STEM,Innovation ant technology transfer with a strong commitment to empowering women and youths and driving sustainable community development"','Dr. Caren Adhiambo Otieno.','Sponsor, Homabay','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516621/WhatsApp_Image_2026-11-24_at_00.55.59_2_tdykhq.jpg'],
- ['"Welcome to Change Ambassadors Kenya.Karibu. We started in 2018 in Homa Bay County, a small group of young people who were tired of watching our peers and sisters lose their futures too early. Teenage pregnancy, early marriage, and a lack of real opportunities were not just statistics to us. They were the stories of girls we knew and young people we grew up alongside.So we began with what we had: honest conversations about reproductive health, a willingness to mentor, and the belief that young people and women can define and go beyond their own limits when someone makes space for them since then our work has grown. As a planner by training, I have seen how closely a communitys health, its livelihoods and its environment are linked. That is why we now plant trees, clean our town, teach waste management and promote climate-smart livelihoods alongside our health and advocacy work.CHAKE belongs to all of us. Whether you are a young person looking for guidance, a school, a partner, a volunteer, or simply curious, you are welcome here. Come and walk with us."','Elizabeth Achieng Odero.','Founding Director, CHAKE','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516579/WhatsApp_Image_2026-11-24_at_00.56.00_2_puhttx.jpg'],
- ['"The CHAKE sessions opened conversations in our school that nobody dared to start."','Dr. Karen Otieno','Sponsor','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516594/WhatsApp_Image_2026-11-24_at_00.56.00_1_jaqfqf.jpg']];
+ ['"Welcome to Change Ambassadors Kenya.Karibu. We started in 2018 in Homa Bay County, a small group of young people who were tired of watching our peers and sisters lose their futures too early. Teenage pregnancy, early marriage, and a lack of real opportunities were not just statistics to us. They were the stories of girls we knew and young people we grew up alongside.So we began with what we had: honest conversations about reproductive health, a willingness to mentor, and the belief that young people and women can define and go beyond their own limits when someone makes space for them since then our work has grown. As a planner by training, I have seen how closely a communitys health, its livelihoods and its environment are linked. That is why we now plant trees, clean our town, teach waste management and promote climate-smart livelihoods alongside our health and advocacy work.CHAKE belongs to all of us. Whether you are a young person looking for guidance, a school, a partner, a volunteer, or simply curious, you are welcome here. Come and walk with us."','Elizabeth Achieng Odero.','Founding Director, CHAKE','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516579/WhatsApp_Image_2026-11-24_at_00.56.00_2_puhttx.jpg']];
  
-const team=[
+
+
+ const team=[
  ['Founding Director','Elizabeth Achieng Odero','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516579/WhatsApp_Image_2026-11-24_at_00.56.00_2_puhttx.jpg'],
  ['Project Manager','Dr. Henric Ibsen','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516607/WhatsApp_Image_2026-11-24_at_00.56.00_znh2pi.jpg'],
  ['Secretary','Paskalia Akinyi','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516648/WhatsApp_Image_2026-11-24_at_00.55.59_isvvwr.jpg'],
- ['Medical Doctor','Dr. Noel Curt Odero','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516663/WhatsApp_Image_2026-11-24_at_00.55.58_2_hcmxf3.jpg'],
- ['Assistant Secretary','Solet Amondi Saoke','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516634/WhatsApp_Image_2026-11-24_at_00.55.59_1_a9jrox.jpg'],
+ ['Treasurer','Dr. Noel Curt Odero','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516663/WhatsApp_Image_2026-11-24_at_00.55.58_2_hcmxf3.jpg'],
+ ['Organising Secretary','Solet Amondi Saoke','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516634/WhatsApp_Image_2026-11-24_at_00.55.59_1_a9jrox.jpg'],
  ['Assistant Youth Coordinator','Maryann Otieno','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516676/WhatsApp_Image_2026-11-24_at_00.55.58_1_euaawy.jpg'],
- ['Sponsor','Dr. Frida Adhiambo Okeyo Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516548/WhatsApp_Image_2026-11-24_at_02.23.02_2_f9abk0.jpg'],
- ['Sponsor','Dr. Karen Otieno Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516594/WhatsApp_Image_2026-11-24_at_00.56.00_1_jaqfqf.jpg'],
- ['Sponsor','Dr. Caren Adhiambo Otieno Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516621/WhatsApp_Image_2026-11-24_at_00.55.59_2_tdykhq.jpg'],
+
  ['Youth Coordinator','Isaac Owuor','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516689/WhatsApp_Image_2026-11-24_at_00.55.58_vpwyxo.jpg']];
 
 
@@ -52,12 +49,24 @@ const partners=[
   ['Kilimo Bila Stress','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516967/WhatsApp_Image_2026-11-23_at_10.48.12_kt3deu.jpg']
 ];
 
+
+// ===== SPONSORS: [Name, Image URL, Role/Tag] =====
+const sponsors=[
+ ['Dr. Frida Adhiambo Okeyo Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516548/WhatsApp_Image_2026-11-24_at_02.23.02_2_f9abk0.jpg','Sponsor'],
+ ['Dr. Karen Otieno Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516594/WhatsApp_Image_2026-11-24_at_00.56.00_1_jaqfqf.jpg','Sponsor'],
+ ['Dr. Caren Adhiambo Otieno Phd','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516621/WhatsApp_Image_2026-11-24_at_00.55.59_2_tdykhq.jpg','Sponsor']
+
+];
+
+
+
 const $=s=>document.querySelector(s);
 $('#gal').innerHTML=gallery.map((g,i)=>`<div class="card ${g[2]} d${i+1}"><div class="gi"><img loading="lazy" src="${U(g[0])}" alt="${g[1]}"></div><div class="cap">${g[1]}</div></div>`).join('');
 $('#proj').innerHTML=projects.map((p,i)=>`<div class="card rl d${i+1}"><div class="pi"><img loading="lazy" src="${U(p[0],600)}" alt="${p[1]}"></div><div class="pf"><span class="tag">${p[2]}</span><h4>${p[1]}</h4><p>${p[3]}</p></div></div>`).join('');
 $('#tst').innerHTML=tests.map((t,i)=>`<div class="card tc ${['rl','ru','rr'][i]} d${i+2}"><div class="stars">★★★★★</div><q class="testimonial">${t[0]}</q><div class="au"><div class="av"><img loading="lazy" src="${U(t[3],200)}" alt="${t[1]}"></div><div><strong>${t[1]}</strong><span>${t[2]}</span></div></div></div>`).join('');
 $('#tm').innerHTML=team.map((t,i)=>`<div class="card tm ${i%2?'rr':'rl'} d${i+1}"><div class="tp"><img loading="lazy" src="${U(t[2],300)}" alt="${t[0]}"></div><h4>${t[1]}</h4><p>${t[0]}</p></div>`).join('');
 $('#pt').innerHTML=partners.map((p,i)=>`<div class="card lg ${i%2?'rr':'rl'} d${(i%3)+1}"><div class="p-avatar"><img loading="lazy" src="${p[1]}" alt="${p[0]}"></div><div class="p-name">${p[0]}</div></div>`).join('');
+$('#spn').innerHTML=sponsors.map((s,i)=>`<div class="card sp ${i%2?'rr':'rl'} d${(i%3)+1}"><div class="sp-avatar"><img loading="lazy" src="${U(s[1],300)}" alt="${s[0]}"></div><h4>${s[0]}</h4><p>${s[2]}</p></div>`).join('');
 
 // scroll reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.12});
