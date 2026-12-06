@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us · CHAKE — Change Ambassadors Kenya</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --p:#1B4D3E;--pl:#2E6B5A;--a:#5F8B6F;--as:#C8E0D0;
+  --o:#F28C28;--ol:#E07B1A;--os:#FFE5CC;
+  --bg:#F7FBF8;--w:#fff;--g:#5C6E66;--t:#1E2F2A;
+  --sh:0 10px 25px -5px rgba(27,77,62,.1);
+  --shm:0 24px 40px -12px rgba(27,77,62,.25);
+  --r:20px;--tr:all .3s cubic-bezier(.25,.46,.45,.94)
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.02em}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{margin:80px 0}
+img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,var(--as),var(--a))}
+
+/* reveal animations */
+.rl,.rr,.ru{opacity:0;transition:opacity 1s cubic-bezier(.22,.8,.3,1),transform 1s cubic-bezier(.22,.8,.3,1)}
+.rl{transform:translateX(-120px)}.rr{transform:translateX(120px)}.ru{transform:translateY(60px)}
+.rl.v,.rr.v,.ru.v{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+@media(prefers-reduced-motion:reduce){.rl,.rr,.ru{transition:none;opacity:1;transform:none}}
+
+/* HERO */
+.about-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;margin:56px 0 40px}
+.crumb{display:inline-flex;align-items:center;gap:8px;background:var(--as);color:var(--p);font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:30px;margin-bottom:20px;letter-spacing:.3px}
+.about-hero h1{font-size:3.4rem;line-height:1.1;color:var(--p);margin-bottom:20px}
+.about-hero h1 .hl{color:var(--o);border-bottom:5px solid var(--os)}
+.about-hero p{font-size:1.1rem;color:#2F3E38;max-width:95%;margin-bottom:26px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
+.hero-stats .hs{display:flex;flex-direction:column}
+.hero-stats .hs strong{font:800 1.9rem Poppins;color:var(--p);line-height:1}
+.hero-stats .hs span{font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;font-weight:600;color:var(--g);margin-top:4px}
+.about-hero .himg{position:relative;border-radius:var(--r);box-shadow:var(--shm);aspect-ratio:4/5;overflow:hidden}
+.about-hero .himg img{transition:transform .8s}
+.about-hero .himg:hover img{transform:scale(1.05)}
+.about-hero .himg .badge{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:var(--shm);display:flex;gap:12px;align-items:center;animation:fl 4s ease-in-out infinite}
+.about-hero .himg .badge i{color:var(--a);font-size:1.5rem}
+.about-hero .himg .badge strong{display:block;color:var(--p);font-family:Poppins;font-size:.95rem}
+.about-hero .himg .badge span{font-size:.75rem;color:var(--g)}
+@keyframes fl{50%{transform:translateY(-8px)}}
+
+/* LOGO CARD */
+.logo-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:6px 0 22px;
+  padding:12px 18px 12px 12px;
+  background:var(--w);
+  border-radius:16px;
+  box-shadow:var(--sh);
+  width:fit-content;
+  transition:var(--tr);
+  border:1px solid rgba(27,77,62,.06);
+}
+.logo-wrap:hover{box-shadow:var(--shm);transform:translateY(-2px)}
+.logo-wrap img{
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  border-radius:12px;
+  background:var(--as);
+  padding:6px;
+  transition:var(--tr);
+  flex-shrink:0;
+}
+.logo-wrap:hover img{transform:rotate(-3deg)}
+.logo-wrap .logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-wrap .logo-text strong{font:800 1.05rem Poppins;color:var(--p);letter-spacing:-.02em}
+.logo-wrap .logo-text span{font-size:.72rem;color:var(--g);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:2px}
+
+/* SECTION HEADINGS */
+.st{font-size:2.2rem;color:var(--p);margin-bottom:8px}
+.ss{color:var(--g);max-width:640px;margin-bottom:36px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:var(--tr);overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shm)}
+
+/* WHO WE ARE */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.story .img-wrap{border-radius:var(--r);overflow:hidden;box-shadow:var(--shm);aspect-ratio:4/3;position:relative}
+.story .img-wrap img{transition:transform .8s}
+.story .img-wrap:hover img{transform:scale(1.05)}
+.story h2{color:var(--p);font-size:2rem;margin-bottom:16px}
+.story p{color:#2F3E38;margin-bottom:16px;font-size:1.02rem}
+.story .pill-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.story .pill{background:var(--as);color:var(--p);font-size:.82rem;font-weight:600;padding:8px 16px;border-radius:30px;display:inline-flex;align-items:center;gap:8px}
+.story .pill i{color:var(--a)}
+
+/* VISION & MISSION */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.vcard{display:flex;flex-direction:column}
+.vcard .vi{aspect-ratio:16/10;overflow:hidden;background:var(--as)}
+.vcard .vi img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .7s}
+.vcard:hover .vi img{transform:scale(1.05)}
+.vcard .vb{padding:28px 26px;flex:1}
+.vcard .vb h3{color:var(--p);font-size:1.3rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.vcard .vb h3 i{color:var(--o);font-size:1.1rem}
+.vcard .vb p{font-size:.98rem;color:var(--g);line-height:1.7}
+
+/* VALUES */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.val{padding:30px 26px;text-align:left}
+.val .ic{width:52px;height:52px;border-radius:14px;background:var(--as);display:grid;place-items:center;color:var(--p);font-size:1.3rem;margin-bottom:16px;transition:var(--tr)}
+.val:hover .ic{background:var(--o);color:#fff;transform:rotate(-6deg)}
+.val h4{color:var(--p);font-size:1.05rem;margin-bottom:8px}
+.val p{font-size:.9rem;color:var(--g);line-height:1.65}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--o),var(--ol));color:#fff;border-radius:var(--r);padding:56px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:var(--shm)}
+.cta h2{font-size:2.1rem;margin-bottom:8px;color:#fff}
+.cta p{opacity:.95;max-width:520px}
+.cta .btn-white{background:#fff;color:var(--o);border:none;padding:16px 38px;border-radius:50px;font:700 1.05rem Poppins;cursor:pointer;transition:var(--tr);box-shadow:0 10px 20px -8px rgba(0,0,0,.3);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.cta .btn-white:hover{background:var(--os);transform:scale(1.04)}
+
+/* FOOTER */
+footer{padding:50px 0 30px;border-top:1px solid rgba(27,77,62,.15);color:var(--g);font-size:.9rem;margin-top:60px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;margin-bottom:34px}
+.footer-brand h4{color:var(--p);font-size:1.2rem;margin-bottom:10px}
+.footer-brand p{font-size:.9rem;color:var(--g);max-width:320px;margin-bottom:16px}
+.footer-brand .mini-social a{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--as);color:var(--p);align-items:center;justify-content:center;margin-right:10px;text-decoration:none;transition:var(--tr);font-size:1rem}
+.footer-brand .mini-social a:hover{background:var(--o);color:#fff;transform:translateY(-3px)}
+.footer-col h4{color:var(--p);font-size:1rem;margin-bottom:16px;font-weight:600}
+.footer-col a{display:flex;align-items:center;gap:10px;color:var(--g);text-decoration:none;margin-bottom:12px;transition:var(--tr);font-size:.9rem}
+.footer-col a:hover{color:var(--o)}
+.footer-col a i{width:18px;text-align:center;color:var(--a);font-size:.95rem}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(27,77,62,.1);flex-wrap:wrap;gap:14px;font-size:.85rem}
+.footer-bottom .social-icons a{color:var(--p);margin-left:14px;font-size:1.15rem;transition:var(--tr);display:inline-block}
+.footer-bottom .social-icons a:hover{color:var(--o);transform:translateY(-3px)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .values{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:34px}
+}
+@media(max-width:900px){
+  .about-hero,.story,.two{grid-template-columns:1fr;gap:32px}
+  .about-hero h1{font-size:2.6rem}
+  .cta{flex-direction:column;text-align:center}
+}
+@media(max-width:600px){
+  .about-hero h1{font-size:2rem}
+  .values{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .footer-bottom .social-icons a{margin:0 8px}
+  .hero-stats{gap:18px}
+  .logo-wrap img{width:52px;height:52px}
+  .logo-wrap .logo-text strong{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="about-hero" style="margin-top:56px;">
+    <div class="rl">
+      <span class="crumb"><i class="fas fa-leaf"></i> About CHAKE</span>
+
+      <!-- LOGO — replace the src below with your logo URL -->
+      <div class="logo-wrap">
+        <img src="https://your-logo-url-here.png" alt="">
+        <div class="logo-text">
+          <strong>CHAKE</strong>
+          <span>Change Ambassadors Kenya</span>
+        </div>
+      </div>
+
+      <h1>We walk with <span class="hl">young people</span> and communities.</h1>
+      <p>Change Ambassadors Kenya is a community-rooted organisation in Homa Bay County. Since 2018 we've been mentoring young people, empowering women, and building climate-smart livelihoods — one honest conversation at a time.</p>
+      <div class="hero-stats">
+        <div class="hs"><strong>2018</strong><span>Founded</span></div>
+        <div class="hs"><strong>18</strong><span>Active Programs</span></div>
+        <div class="hs"><strong>40+</strong><span>Communities</span></div>
+        <div class="hs"><strong>30+</strong><span>Volunteers</span></div>
+      </div>
+    </div>
+    <div class="himg rr">
+      <img src="https://trial-phase.vercel.app/_next/image?url=%2Fimages%2Fhome%2Fyouth-mentorship-session.jpeg&w=1200&q=75" alt="Young people at a CHAKE mentorship session">
+      <div class="badge">
+        <i class="fas fa-seedling"></i>
+        <div>
+          <strong>Homa Bay County</strong>
+          <span>Empowering youth &amp; women</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section>
+    <div class="story">
+      <div class="img-wrap rl">
+        <img src="https://trial-phase.vercel.app/_next/image?url=%2Fimages%2Fhome%2Fgirls-school-outreach.jpeg&w=1200&q=75" alt="CHAKE girls school outreach">
+      </div>
+      <div class="rr">
+        <h2>Who we are</h2>
+        <p>We started in 2018 in Homa Bay County — a small group of young people tired of watching our peers and sisters lose their futures too early. Teenage pregnancy, early marriage, and a lack of real opportunities were not statistics to us. They were the stories of girls we knew and young people we grew up alongside.</p>
+        <p>So we began with what we had: honest conversations about reproductive health, a willingness to mentor, and the belief that young people and women can define and go beyond their own limits when someone makes space for them.</p>
+        <p>Today, our work weaves together health, livelihoods, advocacy and climate action — because a community's health, its economy and its environment are deeply connected.</p>
+        <div class="pill-list">
+          <span class="pill"><i class="fas fa-users"></i> Community-first</span>
+          <span class="pill"><i class="fas fa-hands-helping"></i> Youth-led</span>
+          <span class="pill"><i class="fas fa-leaf"></i> Climate-smart</span>
+          <span class="pill"><i class="fas fa-balance-scale"></i> Rights-based</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION -->
+  <section>
+    <h2 class="st rl">Why we exist</h2>
+    <p class="ss rl d1">Our revised strategic framework reflects our renewed focus on Homa Bay County.</p>
+    <div class="two">
+      <div class="card vcard rl d2">
+        <div class="vi">
+          <img loading="lazy" src="https://res.cloudinary.com/dvob5n3ls/image/upload/v1795517316/WhatsApp_Image_2026-11-24_at_04.45.50_2_qnfhmp.jpg" alt="Green community landscape representing our vision">
+        </div>
+        <div class="vb">
+          <h3><i class="fas fa-eye"></i>Vision</h3>
+          <p>An empowered, inclusive and climate-resilient community where every person — regardless of gender, age or background — has equal opportunities and resources to thrive in a sustainable environment.</p>
+        </div>
+      </div>
+      <div class="card vcard rr d2">
+        <div class="vi">
+          <img loading="lazy" src="https://res.cloudinary.com/dvob5n3ls/image/upload/v1795517290/WhatsApp_Image_2026-11-24_at_04.45.51_1_zcs0wf.jpg" alt="Community members working together representing our mission">
+        </div>
+        <div class="vb">
+          <h3><i class="fas fa-bullseye"></i>Mission</h3>
+          <p>To empower youth and women in Homa Bay County through reproductive health education, economic empowerment, climate-smart livelihoods, advocacy and legal rights awareness — so they can define and transcend their own limits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE VALUES -->
+  <section>
+    <h2 class="st rl">Our core values</h2>
+    <p class="ss rl d1">The principles that guide everything we do.</p>
+    <div class="values">
+      <div class="card val rl d2">
+        <div class="ic"><i class="fas fa-users"></i></div>
+        <h4>Community-first</h4>
+        <p>Programs are shaped around schools, families, churches, health referrals and community spaces — not the other way round.</p>
+      </div>
+      <div class="card val ru d3">
+        <div class="ic"><i class="fas fa-shield-alt"></i></div>
+        <h4>Integrity &amp; transparency</h4>
+        <p>We hold ourselves accountable to the people we serve and to every partner who walks with us.</p>
+      </div>
+      <div class="card val rr d4">
+        <div class="ic"><i class="fas fa-hand-holding-heart"></i></div>
+        <h4>Inclusion</h4>
+        <p>Girls, boys, women, men, people living with disabilities — everyone has a place at the table.</p>
+      </div>
+      <div class="card val rl d3">
+        <div class="ic"><i class="fas fa-leaf"></i></div>
+        <h4>Sustainability</h4>
+        <p>We build climate-smart, locally-owned solutions that endure long after a project ends.</p>
+      </div>
+      <div class="card val ru d4">
+        <div class="ic"><i class="fas fa-rocket"></i></div>
+        <h4>Youth leadership</h4>
+        <p>Young people aren't just beneficiaries — they design, lead and shape our work.</p>
+      </div>
+      <div class="card val rr d5">
+        <div class="ic"><i class="fas fa-handshake"></i></div>
+        <h4>Collaboration</h4>
+        <p>Real change needs schools, health workers, government, faith groups and businesses at the same table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta rl">
+    <div>
+      <h2>Walk with us</h2>
+      <p>Whether you're a young person looking for guidance, a school, a partner, a volunteer, or simply curious — you are welcome here.</p>
+    </div>
+    <a href="#" class="btn-white"><i class="fas fa-hands-helping"></i> Get Involved</a>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>CHAKE · Change Ambassadors Kenya</h4>
+        <p>Walking with young people, women and vulnerable families through mentorship, health education, leadership and livelihood pathways rooted in community life.</p>
+        <div class="mini-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a href="mailto:info@kechangeambassadors.org"><i class="fas fa-envelope"></i> info@kechangeambassadors.org</a>
+        <a href="tel:+254793855917"><i class="fas fa-phone"></i> +254 793 855 917</a>
+        <a href="https://maps.google.com/?q=Homa+Bay+County+Kenya" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt"></i> Homa Bay County, Kenya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Change Ambassadors Kenya (CHAKE). Define Your Limits.</div>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== REVEAL ON SCROLL =====
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rl,.rr,.ru').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
