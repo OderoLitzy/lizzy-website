@@ -34,6 +34,7 @@ const tests=[
  ['Treasurer','Dr. Noel Curt Odero','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516663/WhatsApp_Image_2026-11-24_at_00.55.58_2_hcmxf3.jpg'],
  ['Organising Secretary','Solet Amondi Saoke','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516634/WhatsApp_Image_2026-11-24_at_00.55.59_1_a9jrox.jpg'],
  ['Assistant Youth Coordinator','Maryann Otieno','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516676/WhatsApp_Image_2026-11-24_at_00.55.58_1_euaawy.jpg'],
+ ['Communication Director','Reinhard Zachery','https://res.cloudinary.com/dvob5n3ls/image/upload/v1796834717/WhatsApp_Image_2026-12-09_at_10.42.33_u3jjwz.jpg'],
 
  ['Youth Coordinator','Isaac Owuor','https://res.cloudinary.com/dvob5n3ls/image/upload/v1795516689/WhatsApp_Image_2026-11-24_at_00.55.58_vpwyxo.jpg']];
 
